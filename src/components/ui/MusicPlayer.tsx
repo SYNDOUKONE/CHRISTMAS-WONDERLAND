@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useExperienceStore } from '../../store/experienceStore';
 import Modal from './Modal';
 
 export default function MusicPlayer() {
   const open = useExperienceStore((state) => state.activePanel === 'music');
-  const tracks = useExperienceStore((state) => state.audioTracks.filter((track) => track.isPublished).sort((a, b) => a.displayOrder - b.displayOrder));
+  const allTracks = useExperienceStore((state) => state.audioTracks);
+  const tracks = useMemo(() => allTracks.filter((track) => track.isPublished).sort((a, b) => a.displayOrder - b.displayOrder), [allTracks]);
   const currentTrackId = useExperienceStore((state) => state.currentTrackId);
   const currentTrack = tracks.find((track) => track.id === currentTrackId) ?? tracks[0];
   const isPlaying = useExperienceStore((state) => state.isPlaying);

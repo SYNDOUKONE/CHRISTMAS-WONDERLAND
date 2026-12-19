@@ -269,7 +269,8 @@ function GiftBox({ gift, position, open }: { gift: Gift; position: [number, numb
 
 export default function ChristmasTree({ settings }: { settings: TreeSettings }) {
   const activeGiftId = useExperienceStore((state) => state.activeGiftId);
-  const gifts = useExperienceStore((state) => state.gifts.filter((gift) => gift.isActive).sort((a, b) => a.displayOrder - b.displayOrder));
+  const allGifts = useExperienceStore((state) => state.gifts);
+  const gifts = useMemo(() => allGifts.filter((gift) => gift.isActive).sort((a, b) => a.displayOrder - b.displayOrder), [allGifts]);
   const giftPositions: Array<[number, number, number]> = [[-2.25, 0, 1.4], [2.1, 0, 1.1], [0.3, 0, 2.35]];
 
   return (

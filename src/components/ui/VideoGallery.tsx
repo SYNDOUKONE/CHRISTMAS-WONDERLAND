@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useExperienceStore } from '../../store/experienceStore';
 import Modal from './Modal';
 
 export default function VideoGallery() {
   const open = useExperienceStore((state) => state.activePanel === 'videos');
-  const videos = useExperienceStore((state) => state.videos.filter((video) => video.isPublished).sort((a, b) => a.displayOrder - b.displayOrder));
+  const allVideos = useExperienceStore((state) => state.videos);
+  const videos = useMemo(() => allVideos.filter((video) => video.isPublished).sort((a, b) => a.displayOrder - b.displayOrder), [allVideos]);
   const setActivePanel = useExperienceStore((state) => state.setActivePanel);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = videos.find((video) => video.id === selectedId) ?? videos[0];
