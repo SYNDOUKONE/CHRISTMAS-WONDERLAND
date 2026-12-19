@@ -15,9 +15,8 @@ interface ExperienceState {
   isPlaying: boolean;
   currentTrackId: string | null;
   volume: number;
-  gestureActive: boolean;
-  gesturePaused: boolean;
   decorationPulse: number;
+  photoBauble: Photo | null;
   toast: ToastMessage | null;
   photos: Photo[];
   videos: VideoEntry[];
@@ -43,9 +42,9 @@ interface ExperienceState {
   selectTrack: (id: string) => void;
   nextTrack: () => void;
   setVolume: (volume: number) => void;
-  setGestureActive: (active: boolean) => void;
-  setGesturePaused: (paused: boolean) => void;
   pulseDecoration: () => void;
+  showPhotoBauble: () => void;
+  closePhotoBauble: () => void;
   showToast: (text: string) => void;
   clearToast: () => void;
   addPhoto: (photo: Photo) => void;
@@ -90,9 +89,8 @@ export const useExperienceStore = create<ExperienceState>()(
       isPlaying: false,
       currentTrackId: demoAudioTracks[0]?.id ?? null,
       volume: 0.45,
-      gestureActive: false,
-      gesturePaused: false,
       decorationPulse: 0,
+      photoBauble: null,
       toast: null,
       photos: demoPhotos,
       videos: [],
@@ -145,9 +143,17 @@ export const useExperienceStore = create<ExperienceState>()(
         set({ currentTrackId: tracks[(index + 1) % tracks.length].id, isPlaying: true });
       },
       setVolume: (volume) => set({ volume: Math.max(0, Math.min(1, volume)) }),
-      setGestureActive: (gestureActive) => set({ gestureActive, gesturePaused: false }),
-      setGesturePaused: (gesturePaused) => set({ gesturePaused }),
       pulseDecoration: () => set((state) => ({ decorationPulse: state.decorationPulse + 1 })),
+      showPhotoBauble: () => {
+        const photos = publishedPhotos(get().photos);
+        if (!photos.length) {
+          get().showToast('Aucune photo publiée pour la boule photo.');
+          return;
+        }
+        const photo = photos[Math.floor(Math.random() * photos.length)];
+        set({ photoBauble: photo });
+      },
+      closePhotoBauble: () => set({ photoBauble: null }),
       showToast: (text) => set({ toast: { id: Date.now(), text } }),
       clearToast: () => set({ toast: null }),
       addPhoto: (photo) => set((state) => ({ photos: [...state.photos, { ...photo, id: photo.id || makeId('photo') }] })),

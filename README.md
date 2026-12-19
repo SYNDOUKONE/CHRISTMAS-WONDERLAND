@@ -51,11 +51,9 @@ Les tables gèrent les photos, vidéos, pistes audio, cadeaux, réglages et mess
 
 **Point de sécurité à finaliser avant production :** les buckets de diffusion sont publics pour permettre la lecture des médias publiés. Les brouillons de fichiers ne doivent pas y être déposés ; utiliser le bucket privé `christmas-assets` et définir le workflow de déplacement vers un bucket public lors de la publication.
 
-## Gestes webcam
+## Interactions
 
-Le bouton **ACTIVER LES GESTES** demande explicitement l’accès à la webcam. MediaPipe Hands traite les images localement dans le navigateur ; aucune image n’est enregistrée ou envoyée à un serveur applicatif. Les modèles MediaPipe sont chargés depuis jsDelivr au premier usage, une connexion Internet est donc nécessaire pour initialiser ce module.
-
-Le mode gestes est facultatif. La souris, le tactile et le repli 2D restent utilisables si la webcam, MediaPipe ou WebGL est indisponible.
+La souris et le tactile permettent de tourner le sapin, de zoomer, de naviguer dans la galerie et d’ouvrir les cadeaux. Aucun accès caméra n’est demandé et aucune image webcam n’est collectée. Le repli 2D reste disponible si WebGL est indisponible.
 
 ## Déploiement Vercel
 
@@ -71,6 +69,10 @@ Pour que `/admin` fonctionne aussi après rechargement ou lors d’un lien direc
 - `src/hooks` — synchronisation Supabase et reconnaissance des gestes
 - `src/store` — état Zustand et persistance du mode démo
 - `supabase/schema.sql` — base de données, RLS et storage
+
+## Décorations interactives
+
+Le sapin comprend un ange irisé, une pomme dorée, des mini-sapins en verre et un globe avec renne. Toucher une boule ou une décoration ouvre une boule photo contenant une image aléatoire de la galerie publiée. Les guirlandes pulsent avec le temps réel de la piste audio et reviennent à une animation douce en pause.
 
 ## Contributions visiteurs et modération
 

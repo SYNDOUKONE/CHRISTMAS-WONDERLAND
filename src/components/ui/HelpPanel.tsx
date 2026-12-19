@@ -6,7 +6,6 @@ const commands = [
   ['Zoomer', 'Utilisez la molette ou pincez avec deux doigts.'],
   ['Photos', 'Balayez la galerie ou utilisez les flèches.'],
   ['Cadeaux', 'Cliquez sur un cadeau autour du sapin.'],
-  ['Gestes', 'Activez la webcam après votre consentement.'],
   ['Ambiance', 'Utilisez le lecteur musical discret.'],
 ];
 
@@ -24,7 +23,7 @@ export default function HelpPanel() {
           </div>
         ))}
       </dl>
-      <p className="mt-5 text-sm text-white/55">Le mode gestes est facultatif : la souris et le tactile restent toujours disponibles. Aucune image webcam n’est enregistrée.</p>
+      <p className="mt-5 text-sm text-white/55">La souris et le tactile restent toujours disponibles, sans caméra ni enregistrement d’image.</p>
     </Modal>
   );
 }

@@ -63,7 +63,7 @@ export default function Gallery() {
     <>
       <Modal open={open && !selected} title="Galerie de souvenirs" onClose={closeGallery} wide>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-white/60">Glissez, utilisez les flèches ou activez les gestes webcam.</p>
+          <p className="text-sm text-white/60">Glissez, utilisez les flèches ou lancez le diaporama.</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => setFormOpen(true)} className="rounded-full border border-gold/40 px-4 py-2 text-sm text-gold hover:bg-gold hover:text-night">Ajouter une image</button>
             <button type="button" onClick={toggleSlideshow} disabled={photos.length < 2} aria-pressed={autoplay} className="rounded-full border border-champagne/40 px-4 py-2 text-sm text-champagne hover:bg-champagne hover:text-night disabled:opacity-40">
