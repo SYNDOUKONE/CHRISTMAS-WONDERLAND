@@ -76,7 +76,9 @@ Pour que `/admin` fonctionne aussi après rechargement ou lors d’un lien direc
 
 Les visiteurs peuvent envoyer un cadeau et un vœu depuis le site public. Le titre est obligatoire et chaque identifiant visiteur ne peut envoyer qu’une contribution de chaque type. Les contenus restent en attente jusqu’à leur publication par l’administrateur. Les vœux approuvés sont affichés en plusieurs cartes.
 
-Les champs d’URL des cadeaux et du message permettent aussi d’importer un fichier local. Réexécutez `supabase/schema.sql` après une mise à jour pour ajouter `visitor_id`, les index d’unicité et les policies d’insertion des visiteurs.
+Les champs d’URL des cadeaux et du message permettent aussi d’importer un fichier local. Les images des cadeaux, vœux et photos visiteurs sont limitées à **2 Mo** en JPG, JPEG, PNG ou WebP. Les photos visiteurs passent également par la modération avant d’apparaître dans la galerie. Le diaporama démarre immédiatement, avance automatiquement et se met en pause à la fermeture.
+
+Réexécutez `supabase/schema.sql` après une mise à jour pour ajouter `visitor_id`, les index d’unicité et les policies d’insertion des visiteurs.
 
 ## Vérifications effectuées
 

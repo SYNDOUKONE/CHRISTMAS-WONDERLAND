@@ -10,6 +10,7 @@ interface PhotoRow {
   album: string;
   display_order: number;
   is_published: boolean;
+  visitor_id?: string;
 }
 
 interface VideoRow {
@@ -64,6 +65,7 @@ const photoFromRow = (row: PhotoRow): Photo => ({
   album: row.album,
   displayOrder: row.display_order,
   isPublished: row.is_published,
+  visitorId: row.visitor_id,
 });
 
 const videoFromRow = (row: VideoRow): VideoEntry => ({

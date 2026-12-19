@@ -8,6 +8,7 @@ export interface Photo {
   album: string;
   displayOrder: number;
   isPublished: boolean;
+  visitorId?: string;
   isDemo?: boolean;
 }
 
