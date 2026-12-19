@@ -6,10 +6,12 @@ export default function GestureController() {
 
   return (
     <div className="flex flex-col items-end gap-2">
-      <div className={`relative h-28 w-36 overflow-hidden rounded-2xl border border-gold/40 bg-night shadow-xl ${active || status === 'requesting' ? 'block' : 'hidden'}`}>
-        <video ref={videoRef} autoPlay muted playsInline className="absolute inset-0 h-full w-full object-cover opacity-35" />
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-        <span className="absolute bottom-2 left-2 rounded-full bg-night/80 px-2 py-1 text-[10px] text-champagne">Traitement local · aucune image enregistrée</span>
+      <div className={active || status === 'requesting' ? 'flex flex-col items-end gap-1' : 'hidden'}>
+        <div className="relative h-28 w-36 overflow-hidden rounded-2xl border border-gold/40 bg-night shadow-xl">
+          <video ref={videoRef} autoPlay muted playsInline className="absolute inset-0 h-full w-full object-cover opacity-35" />
+          <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+        </div>
+        <span className="max-w-44 text-right text-[10px] leading-tight text-champagne">Traitement local · aucune image enregistrée</span>
       </div>
       {gestureLabel && active && <p className="max-w-52 rounded-full bg-night/85 px-3 py-1 text-right text-xs text-champagne" role="status">{gestureLabel}</p>}
       <div className="flex flex-wrap justify-end gap-2">

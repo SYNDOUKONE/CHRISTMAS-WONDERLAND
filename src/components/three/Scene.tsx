@@ -101,6 +101,7 @@ export default function Scene({ reducedMotion }: { reducedMotion: boolean }) {
           <OrbitControls
             ref={controls}
             makeDefault
+            target={[0, 3.2, 0]}
             enablePan={false}
             enableDamping
             dampingFactor={0.08}
