@@ -72,6 +72,12 @@ Pour que `/admin` fonctionne aussi après rechargement ou lors d’un lien direc
 - `src/store` — état Zustand et persistance du mode démo
 - `supabase/schema.sql` — base de données, RLS et storage
 
+## Contributions visiteurs et modération
+
+Les visiteurs peuvent envoyer un cadeau et un vœu depuis le site public. Le titre est obligatoire et chaque identifiant visiteur ne peut envoyer qu’une contribution de chaque type. Les contenus restent en attente jusqu’à leur publication par l’administrateur. Les vœux approuvés sont affichés en plusieurs cartes.
+
+Les champs d’URL des cadeaux et du message permettent aussi d’importer un fichier local. Réexécutez `supabase/schema.sql` après une mise à jour pour ajouter `visitor_id`, les index d’unicité et les policies d’insertion des visiteurs.
+
 ## Vérifications effectuées
 
 ```bash

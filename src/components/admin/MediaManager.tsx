@@ -171,7 +171,7 @@ export default function MediaManager({ kind, session, refresh, notify, touch }: 
       }}>
         <h3 className="font-display text-2xl text-champagne">Importer une {config.label}</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <label className="text-sm text-white/70">Titre<input value={title} onChange={(event) => setTitle(event.target.value)} className="mt-1 w-full rounded-xl border border-white/15 bg-night px-3 py-2 text-white" /></label>
+          <label className="text-sm text-white/70">Titre<input required value={title} onChange={(event) => setTitle(event.target.value)} className="mt-1 w-full rounded-xl border border-white/15 bg-night px-3 py-2 text-white" /></label>
           <label className="text-sm text-white/70">Description<textarea value={description} onChange={(event) => setDescription(event.target.value)} className="mt-1 w-full rounded-xl border border-white/15 bg-night px-3 py-2 text-white" /></label>
           {kind === 'photos' && <label className="text-sm text-white/70">Album<input value={album} onChange={(event) => setAlbum(event.target.value)} className="mt-1 w-full rounded-xl border border-white/15 bg-night px-3 py-2 text-white" /></label>}
           {kind === 'audio' && <label className="flex items-center gap-2 text-sm text-white/70"><input type="checkbox" checked={primary} onChange={(event) => setPrimary(event.target.checked)} />Musique principale</label>}

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useExperienceStore } from '../../store/experienceStore';
+import { playAudioElement } from '../../lib/audioPlayer';
 import Modal from './Modal';
 
 export function Welcome() {
@@ -26,12 +27,20 @@ export function MusicConsent() {
   const consent = useExperienceStore((state) => state.musicConsent);
   const hasEntered = useExperienceStore((state) => state.hasEntered);
   const setMusicConsent = useExperienceStore((state) => state.setMusicConsent);
+  const showToast = useExperienceStore((state) => state.showToast);
+
+  const activateMusic = () => {
+    setMusicConsent('yes');
+    void playAudioElement().then((played) => {
+      if (!played) showToast('Appuyez sur « Écouter » pour activer le son.');
+    });
+  };
 
   return (
     <Modal open={hasEntered && consent === 'pending'} title="Souhaitez-vous activer la musique de Noël ?" onClose={() => setMusicConsent('no')}>
       <p className="text-white/75">La musique ne démarrera qu’avec votre accord. Votre choix est mémorisé uniquement dans ce navigateur.</p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <button type="button" onClick={() => setMusicConsent('yes')} className="flex-1 rounded-full bg-gold px-5 py-3 font-semibold text-night hover:bg-champagne">Oui, activer la magie</button>
+        <button type="button" onClick={activateMusic} className="flex-1 rounded-full bg-gold px-5 py-3 font-semibold text-night hover:bg-champagne">Oui, activer la magie</button>
         <button type="button" onClick={() => setMusicConsent('no')} className="flex-1 rounded-full border border-white/30 px-5 py-3 text-white hover:border-gold hover:text-gold">Continuer sans musique</button>
       </div>
     </Modal>
