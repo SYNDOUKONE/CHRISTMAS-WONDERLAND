@@ -1,8 +1,10 @@
 # Christmas Wonderland
 
-Expérience immersive de fin d’année avec un sapin de Noël 3D interactif.
+Premier site événementiel fonctionnel de fin d’année : sapin de Noël 3D procedural, interactions souris/tactiles, galerie immersive, médias, cadeaux, vœux et administration.
 
-## Installation
+## Installation locale
+
+Prérequis : Node.js 22 et npm.
 
 ```bash
 npm install
@@ -10,14 +12,69 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Les variables Supabase sont facultatives pour le mode démonstration local. Elles sont nécessaires pour la version administrateur connectée à Supabase.
+Ouvrir l’adresse locale affichée par Vite. La route d’administration est `/admin`.
 
 ## Commandes
 
 - `npm run dev` — serveur de développement local
+- `npm run typecheck` — vérification TypeScript
 - `npm run build` — vérification TypeScript et build de production
-- `npm run preview` — prévisualisation du build local
+- `npm run preview` — prévisualisation locale du build
 
-## Sécurité
+## Mode démonstration
 
-Ne jamais commiter de clé secrète. Seule la clé anonyme Supabase est exposée dans le frontend, avec des politiques Row Level Security.
+Sans variables Supabase, le site utilise un mode démonstration clairement identifié. Les photos, la piste audio, les cadeaux et les messages d’exemple sont marqués « Démo ». Les imports de l’administration sont enregistrés dans le stockage local du navigateur.
+
+Ce mode ne fournit pas d’authentification sécurisée et ne doit pas être présenté comme un back-office de production.
+
+## Configuration Supabase
+
+1. Créer un projet Supabase.
+2. Exécuter `supabase/schema.sql` dans l’éditeur SQL du projet. Il crée les tables, les politiques RLS et les buckets.
+3. Créer un utilisateur dans Authentication, récupérer son UUID, puis lui donner le rôle administrateur :
+
+```sql
+insert into public.profiles (id, email, role)
+values ('UUID_DE_L_UTILISATEUR', 'admin@example.com', 'admin');
+```
+
+4. Renseigner `.env.local` :
+
+```bash
+VITE_SUPABASE_URL=https://VOTRE-PROJET.supabase.co
+VITE_SUPABASE_ANON_KEY=VOTRE_CLE_ANONYME
+```
+
+La clé anonyme peut être utilisée dans le frontend avec RLS. Ne jamais mettre de service_role key dans le code client.
+
+Les tables gèrent les photos, vidéos, pistes audio, cadeaux, réglages et messages. Les visiteurs ne peuvent lire que les contenus publiés ; les administrateurs authentifiés peuvent les modifier.
+
+**Point de sécurité à finaliser avant production :** les buckets de diffusion sont publics pour permettre la lecture des médias publiés. Les brouillons de fichiers ne doivent pas y être déposés ; utiliser le bucket privé `christmas-assets` et définir le workflow de déplacement vers un bucket public lors de la publication.
+
+## Gestes webcam
+
+Le bouton **ACTIVER LES GESTES** demande explicitement l’accès à la webcam. MediaPipe Hands traite les images localement dans le navigateur ; aucune image n’est enregistrée ou envoyée à un serveur applicatif. Les modèles MediaPipe sont chargés depuis jsDelivr au premier usage, une connexion Internet est donc nécessaire pour initialiser ce module.
+
+Le mode gestes est facultatif. La souris, le tactile et le repli 2D restent utilisables si la webcam, MediaPipe ou WebGL est indisponible.
+
+## Déploiement Vercel
+
+Importer le dépôt dans Vercel avec les réglages Vite par défaut. Ajouter les variables d’environnement Supabase dans le projet Vercel.
+
+Pour que `/admin` fonctionne aussi après rechargement ou lors d’un lien direct, ajouter une réécriture SPA vers `index.html` dans les réglages de routage du hébergement.
+
+## Structure
+
+- `src/components/three` — scène Three.js, sapin, neige et particules
+- `src/components/ui` — galerie, médias, cadeaux, vœux et contrôles
+- `src/components/admin` — gestion des contenus et réglages
+- `src/hooks` — synchronisation Supabase et reconnaissance des gestes
+- `src/store` — état Zustand et persistance du mode démo
+- `supabase/schema.sql` — base de données, RLS et storage
+
+## Vérifications effectuées
+
+```bash
+npm run typecheck
+npm run build
+```

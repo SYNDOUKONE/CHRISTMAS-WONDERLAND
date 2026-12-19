@@ -10,7 +10,6 @@
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
-    "@mediapipe/camera_utils": "^0.3.1675466620",
     "@mediapipe/hands": "^0.4.1675469240",
     "@react-three/drei": "^10.0.0",
     "@react-three/fiber": "^9.1.0",

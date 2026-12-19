@@ -34,3 +34,26 @@ select:focus-visible {
   outline: 2px solid #ffd700;
   outline-offset: 3px;
 }
+
+.fallback-tree {
+  width: 220px;
+  height: 300px;
+  clip-path: polygon(50% 0, 72% 28%, 63% 28%, 84% 55%, 70% 55%, 96% 88%, 54% 88%, 54% 100%, 46% 100%, 46% 88%, 4% 88%, 30% 55%, 16% 55%, 37% 28%, 28% 28%);
+  background:
+    radial-gradient(circle at 30% 45%, #ffd700 0 5px, transparent 6px),
+    radial-gradient(circle at 68% 62%, #b71c2c 0 6px, transparent 7px),
+    radial-gradient(circle at 48% 78%, #f5d98b 0 5px, transparent 6px),
+    linear-gradient(135deg, #0b5d43, #063b2e);
+  filter: drop-shadow(0 0 24px #ffd70033);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
