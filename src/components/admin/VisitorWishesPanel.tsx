@@ -46,6 +46,7 @@ export default function VisitorWishesPanel({ session, refresh, notify, touch }: 
       <div className="mt-5 space-y-3">
         {[...wishes].sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? '')).map((wish) => (
           <article key={wish.id} className="rounded-2xl border border-white/10 bg-night/60 p-4">
+            {wish.backgroundUrl && <img src={wish.backgroundUrl} alt={wish.title} className="mb-3 max-h-48 w-full rounded-xl object-cover" />}
             <div className="grid gap-3 sm:grid-cols-2">
               <input required defaultValue={wish.title} aria-label="Titre du vœu" onBlur={(event) => {
                 if (!event.target.value.trim()) {

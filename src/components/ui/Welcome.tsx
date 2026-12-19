@@ -6,6 +6,19 @@ import Modal from './Modal';
 export function Welcome() {
   const hasEntered = useExperienceStore((state) => state.hasEntered);
   const enter = useExperienceStore((state) => state.enter);
+  const musicConsent = useExperienceStore((state) => state.musicConsent);
+  const setMusicConsent = useExperienceStore((state) => state.setMusicConsent);
+  const showToast = useExperienceStore((state) => state.showToast);
+
+  const enterExperience = () => {
+    enter();
+    if (musicConsent === 'yes') {
+      setMusicConsent('yes');
+      void playAudioElement().then((played) => {
+        if (!played) showToast('La lecture automatique a été bloquée par le navigateur.');
+      });
+    }
+  };
 
   if (hasEntered) return null;
 
@@ -15,7 +28,7 @@ export function Welcome() {
         <p className="mb-4 text-xs uppercase tracking-[0.5em] text-champagne">Christmas Wonderland</p>
         <h1 className="font-display text-4xl leading-tight text-white sm:text-6xl">Que la magie de Noël illumine vos souvenirs</h1>
         <p className="mx-auto mt-6 max-w-xl text-lg text-white/80">et que cette nouvelle année soit remplie de bonheur.</p>
-        <button type="button" onClick={enter} className="mt-10 rounded-full border border-gold bg-gold px-8 py-4 text-sm font-bold tracking-[0.18em] text-night transition hover:bg-champagne hover:shadow-[0_0_35px_#ffd70066]">
+        <button type="button" onClick={enterExperience} className="mt-10 rounded-full border border-gold bg-gold px-8 py-4 text-sm font-bold tracking-[0.18em] text-night transition hover:bg-champagne hover:shadow-[0_0_35px_#ffd70066]">
           ENTRER DANS LA MAGIE
         </button>
       </motion.div>
@@ -32,7 +45,7 @@ export function MusicConsent() {
   const activateMusic = () => {
     setMusicConsent('yes');
     void playAudioElement().then((played) => {
-      if (!played) showToast('Appuyez sur « Écouter » pour activer le son.');
+      if (!played) showToast('La lecture automatique a été bloquée par le navigateur.');
     });
   };
 

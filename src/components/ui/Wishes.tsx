@@ -49,6 +49,7 @@ export default function Wishes() {
           </div>}
           {wishes.length > 0 && <div className="grid gap-4 md:grid-cols-2">
             {wishes.map((wish) => <article key={wish.id} className="rounded-2xl border border-champagne/20 bg-night/60 p-5">
+              {wish.backgroundUrl && <img src={wish.backgroundUrl} alt={wish.title} className="mb-4 max-h-64 w-full rounded-xl object-cover" />}
               <h3 className="font-display text-xl text-champagne">{wish.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-white/75">{wish.content}</p>
               <p className="mt-4 text-xs uppercase tracking-widest text-white/40">{wish.signature || 'Anonyme'}</p>

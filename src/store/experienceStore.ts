@@ -63,8 +63,9 @@ interface ExperienceState {
   addWish: (wish: YearMessage) => void;
   updateWish: (id: string, changes: Partial<YearMessage>) => void;
   deleteWish: (id: string) => void;
+  submitPhoto: (input: { title: string; description: string; imageUrl: string; album?: string }) => string | null;
   submitGift: (input: { title: string; message: string; imageUrl?: string; videoUrl?: string }) => string | null;
-  submitWish: (input: { title: string; content: string; signature?: string }) => string | null;
+  submitWish: (input: { title: string; content: string; signature?: string; imageUrl?: string }) => string | null;
   updateMessage: (changes: Partial<YearMessage>) => void;
   updateSettings: (changes: Partial<TreeSettings>) => void;
   replaceContent: (content: { photos?: Photo[]; videos?: VideoEntry[]; audioTracks?: AudioTrack[]; gifts?: Gift[]; wishes?: YearMessage[]; message?: YearMessage; settings?: TreeSettings }) => void;
@@ -164,6 +165,23 @@ export const useExperienceStore = create<ExperienceState>()(
       addWish: (wish) => set((state) => ({ wishes: [...state.wishes, { ...wish, id: wish.id || makeId('wish') }] })),
       updateWish: (id, changes) => set((state) => ({ wishes: state.wishes.map((wish) => wish.id === id ? { ...wish, ...changes } : wish) })),
       deleteWish: (id) => set((state) => ({ wishes: state.wishes.filter((wish) => wish.id !== id) })),
+      submitPhoto: (input) => {
+        if (!input.title.trim()) return 'Le titre est obligatoire.';
+        if (!input.imageUrl) return 'Une image est obligatoire.';
+        const photo: Photo = {
+          id: makeId('photo'),
+          title: input.title.trim(),
+          description: input.description.trim(),
+          imageUrl: input.imageUrl,
+          album: input.album?.trim() || 'Visiteurs',
+          displayOrder: get().photos.length + 1,
+          isPublished: false,
+          visitorId: getVisitorId(),
+          isDemo: false,
+        };
+        set((state) => ({ photos: [...state.photos, photo] }));
+        return null;
+      },
       submitGift: (input) => {
         if (!input.title.trim()) return 'Le titre est obligatoire.';
         const visitorId = getVisitorId();
@@ -191,6 +209,7 @@ export const useExperienceStore = create<ExperienceState>()(
           title: input.title.trim(),
           content: input.content.trim(),
           signature: input.signature?.trim() || 'Anonyme',
+          backgroundUrl: input.imageUrl,
           year: new Date().getFullYear().toString(),
           visitorId,
           createdAt: new Date().toISOString(),

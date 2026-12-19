@@ -23,8 +23,6 @@ function Experience() {
   const interactionPaused = useExperienceStore((state) => state.interactionPaused);
   const setActivePanel = useExperienceStore((state) => state.setActivePanel);
   const toggleAutoRotate = useExperienceStore((state) => state.toggleAutoRotate);
-  const isPlaying = useExperienceStore((state) => state.isPlaying);
-  const togglePlay = useExperienceStore((state) => state.togglePlay);
   const setInteractionPaused = useExperienceStore((state) => state.setInteractionPaused);
   const previewSettings = useExperienceStore((state) => state.previewSettings);
   const setPreviewSettings = useExperienceStore((state) => state.setPreviewSettings);
@@ -87,7 +85,6 @@ function Experience() {
         <button type="button" onClick={toggleAutoRotate} aria-pressed={autoRotate} className="rounded-full border border-champagne/30 bg-night/75 px-4 py-2 text-xs text-champagne backdrop-blur hover:border-gold">{autoRotate ? 'Rotation auto : on' : 'Rotation auto : off'}</button>
         <button type="button" onClick={() => setInteractionPaused(!interactionPaused)} aria-pressed={interactionPaused} className="rounded-full border border-white/20 bg-night/75 px-4 py-2 text-xs text-white backdrop-blur hover:border-gold">{interactionPaused ? 'Reprendre l’animation' : 'Mettre en pause'}</button>
         <button type="button" onClick={() => setActivePanel('music')} className="rounded-full border border-white/20 bg-night/75 px-4 py-2 text-xs text-white backdrop-blur hover:border-gold">Musique</button>
-        <button type="button" onClick={togglePlay} className="rounded-full border border-gold/40 bg-night/75 px-4 py-2 text-xs text-gold backdrop-blur hover:bg-gold hover:text-night">{isPlaying ? 'Pause musique' : 'Écouter'}</button>
         <button type="button" onClick={() => void toggleFullscreen()} className="rounded-full border border-white/20 bg-night/75 px-4 py-2 text-xs text-white backdrop-blur hover:border-gold">{fullscreen ? 'Quitter le plein écran' : 'Plein écran'}</button>
       </div>}
       {hasEntered && <div className="fixed bottom-32 right-3 z-30 sm:bottom-5 sm:right-6"><GestureController /></div>}
