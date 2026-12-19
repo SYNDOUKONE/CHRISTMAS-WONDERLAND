@@ -51,6 +51,12 @@ Les tables gèrent les photos, vidéos, pistes audio, cadeaux, réglages et mess
 
 **Point de sécurité à finaliser avant production :** les buckets de diffusion sont publics pour permettre la lecture des médias publiés. Les brouillons de fichiers ne doivent pas y être déposés ; utiliser le bucket privé `christmas-assets` et définir le workflow de déplacement vers un bucket public lors de la publication.
 
+## Mises à jour en temps réel
+
+Avec Supabase configuré, les tables de contenu et les réglages sont abonnés via Realtime. Chaque publication ou modification administrateur recharge les contenus publics sans rechargement des visiteurs. Un rafraîchissement toutes les 10 secondes sert de secours si Realtime est indisponible. Réexécutez `supabase/schema.sql` pour ajouter les tables à la publication `supabase_realtime`.
+
+En mode démonstration local, seule la synchronisation entre les onglets du même navigateur est possible via l’événement `storage` ; le partage temps réel entre tous les visiteurs nécessite Supabase.
+
 ## Interactions
 
 La souris et le tactile permettent de tourner le sapin, de zoomer, de naviguer dans la galerie et d’ouvrir les cadeaux. Aucun accès caméra n’est demandé et aucune image webcam n’est collectée. Le repli 2D reste disponible si WebGL est indisponible.
