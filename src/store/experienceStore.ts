@@ -111,7 +111,11 @@ export const useExperienceStore = create<ExperienceState>()(
       closeGift: () => set({ activeGiftId: null }),
       toggleAutoRotate: () => set((state) => ({ autoRotate: !state.autoRotate })),
       setInteractionPaused: (interactionPaused) => set({ interactionPaused }),
-      setMusicConsent: (musicConsent) => set({ musicConsent, isPlaying: musicConsent === 'yes' }),
+      setMusicConsent: (musicConsent) => {
+        const tracks = publishedTracks(get().audioTracks);
+        const current = tracks.some((track) => track.id === get().currentTrackId) ? get().currentTrackId : tracks[0]?.id ?? null;
+        set({ musicConsent, isPlaying: musicConsent === 'yes' && tracks.length > 0, currentTrackId: current });
+      },
       togglePlay: () => {
         const tracks = publishedTracks(get().audioTracks);
         if (!tracks.length) {

@@ -68,8 +68,8 @@ function Ornaments({ settings }: { settings: TreeSettings }) {
       Array.from({ length: 38 }, (_, index) => {
         const layer = index % 10;
         const angle = index * 2.39 + seeded(index) * 0.5;
-        const radius = 0.65 + layer * 0.19 + seeded(index + 20) * 0.18;
         const y = 1.1 + layer * 0.51 + seeded(index + 40) * 0.2;
+        const radius = Math.max(0.3, 2.35 * (1 - (y - 0.8) / 6.2)) + seeded(index + 20) * 0.12;
         return {
           position: [Math.cos(angle) * radius, y, Math.sin(angle) * radius],
           color: colors[index % colors.length],

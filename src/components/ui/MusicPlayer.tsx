@@ -22,7 +22,7 @@ export default function MusicPlayer() {
   const source = useRef<MediaElementAudioSourceNode | null>(null);
   const frame = useRef<number>(0);
   const previousVolume = useRef(volume || 0.45);
-  const [loop, setLoop] = useState(true);
+  const [loop, setLoop] = useState(false);
 
   useEffect(() => {
     if (!audio.current) return;
@@ -44,7 +44,7 @@ export default function MusicPlayer() {
   useEffect(() => {
     const element = audio.current;
     const drawingCanvas = canvas.current;
-    if (!element || !drawingCanvas || !isPlaying || !currentTrack) return;
+    if (!element || !drawingCanvas || !open || !isPlaying || !currentTrack) return;
     const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioContextClass) return;
     if (!context.current) {
@@ -74,15 +74,16 @@ export default function MusicPlayer() {
     };
     draw();
     return () => cancelAnimationFrame(frame.current);
-  }, [isPlaying, currentTrack]);
+  }, [isPlaying, currentTrack, open]);
 
   useEffect(() => () => {
     if (context.current) void context.current.close();
   }, []);
 
   return (
-    <Modal open={open} title="Musique et ambiance" onClose={() => setActivePanel(null)}>
-      <audio ref={audio} src={currentTrack?.audioUrl} loop={loop} preload="metadata" onEnded={nextTrack} />
+    <>
+      <audio ref={audio} src={currentTrack?.audioUrl} loop={loop || tracks.length === 1} preload="metadata" onEnded={nextTrack} />
+      <Modal open={open} title="Musique et ambiance" onClose={() => setActivePanel(null)}>
       <div className="rounded-2xl bg-night/60 p-5">
         <p className="text-xs uppercase tracking-[0.25em] text-champagne">Lecture en cours</p>
         <h3 className="mt-2 font-display text-2xl text-white">{currentTrack?.title ?? 'Aucune piste publiée'}</h3>
@@ -117,6 +118,7 @@ export default function MusicPlayer() {
           </ul>
         ) : <p className="text-sm text-white/50">Aucune musique publiée.</p>}
       </div>
-    </Modal>
+      </Modal>
+    </>
   );
 }
