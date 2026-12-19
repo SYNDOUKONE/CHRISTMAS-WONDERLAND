@@ -72,7 +72,7 @@ Pour que `/admin` fonctionne aussi après rechargement ou lors d’un lien direc
 
 ## Décorations interactives
 
-Le sapin comprend un ange irisé, une pomme dorée, des mini-sapins en verre et un globe avec renne. Toucher une boule ou une décoration ouvre une boule photo contenant une image aléatoire de la galerie publiée. Les guirlandes pulsent avec le temps réel de la piste audio et reviennent à une animation douce en pause.
+Le sapin comprend un ange irisé, une pomme dorée, des mini-sapins en verre et un globe avec renne. L’onglet administration **Sapin et thèmes** permet d’activer, désactiver ou redimensionner chaque décoration. Toucher une boule ou une décoration ouvre une boule photo contenant une image aléatoire de la galerie publiée. Les guirlandes pulsent avec le temps réel de la piste audio et reviennent à une animation douce en pause.
 
 ## Contributions visiteurs et modération
 

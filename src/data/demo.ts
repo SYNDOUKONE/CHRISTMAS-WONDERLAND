@@ -90,5 +90,13 @@ export const defaultTreeSettings: TreeSettings = {
   ornamentPalette: 'traditionnel',
   starType: 'classic',
   giftsVisible: true,
+  angelVisible: true,
+  appleVisible: true,
+  miniTreesVisible: true,
+  snowGlobeVisible: true,
+  angelScale: 1,
+  appleScale: 1,
+  miniTreesScale: 0.75,
+  snowGlobeScale: 1,
   theme: 'traditionnel',
 };

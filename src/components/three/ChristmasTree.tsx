@@ -287,7 +287,7 @@ export default function ChristmasTree({ settings }: { settings: TreeSettings }) 
       <Ornaments settings={settings} />
       <Garland settings={settings} />
       <Ribbons />
-      <SpecialDecorations />
+      <SpecialDecorations settings={settings} />
       <Star settings={settings} />
       {settings.giftsVisible && gifts.slice(0, 3).map((gift, index) => (
         <GiftBox key={gift.id} gift={gift} position={giftPositions[index]} open={activeGiftId === gift.id} />

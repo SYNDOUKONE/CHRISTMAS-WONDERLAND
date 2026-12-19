@@ -7,6 +7,13 @@ interface TreeSettingsPanelProps {
   onPublish: (settings: TreeSettings) => Promise<void>;
 }
 
+const decorationFields = [
+  { label: 'Ange irisé', visible: 'angelVisible', scale: 'angelScale' },
+  { label: 'Pomme dorée', visible: 'appleVisible', scale: 'appleScale' },
+  { label: 'Mini-sapins en verre', visible: 'miniTreesVisible', scale: 'miniTreesScale' },
+  { label: 'Globe avec renne', visible: 'snowGlobeVisible', scale: 'snowGlobeScale' },
+] as const;
+
 const themes: Array<{ id: string; label: string; changes: Partial<TreeSettings> }> = [
   { id: 'traditionnel', label: 'Noël traditionnel', changes: { garlandColor: '#FFD700', ornamentPalette: 'traditionnel', theme: 'traditionnel' } },
   { id: 'dore', label: 'Noël doré luxueux', changes: { garlandColor: '#F5D98B', ornamentPalette: 'doré', theme: 'dore' } },
@@ -46,6 +53,21 @@ export default function TreeSettingsPanel({ settings, onPreview, onPublish }: Tr
         <h3 className="font-display text-2xl text-champagne">Thèmes</h3>
         <div className="mt-3 flex flex-wrap gap-2">
           {themes.map((theme) => <button key={theme.id} type="button" onClick={() => update(theme.changes)} className={`rounded-full border px-4 py-2 text-sm ${draft.theme === theme.id ? 'border-gold bg-gold text-night' : 'border-white/20 text-white hover:border-gold'}`}>{theme.label}</button>)}
+        </div>
+      </div>
+      <div className="rounded-3xl border border-white/10 bg-white/5 p-5">
+        <h3 className="font-display text-2xl text-champagne">Décorations 3D</h3>
+        <p className="mt-1 text-sm text-white/50">Activez, désactivez ou ajustez la taille de chaque décoration.</p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {decorationFields.map((field) => <div key={field.visible} className="rounded-2xl bg-night/50 p-4">
+            <label className="flex items-center gap-2 text-sm font-semibold text-champagne">
+              <input type="checkbox" checked={draft[field.visible] ?? true} onChange={(event) => update({ [field.visible]: event.target.checked })} />
+              {field.label}
+            </label>
+            <div className="mt-3">
+              <RangeField label="Taille" value={draft[field.scale] ?? (field.scale === 'miniTreesScale' ? 0.75 : 1)} min={0.4} max={1.8} step={0.05} onChange={(value) => update({ [field.scale]: value })} />
+            </div>
+          </div>)}
         </div>
       </div>
       <div className="grid gap-5 rounded-3xl border border-white/10 bg-white/5 p-5 sm:grid-cols-2">

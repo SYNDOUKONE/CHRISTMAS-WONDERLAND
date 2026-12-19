@@ -70,6 +70,14 @@ export interface TreeSettings {
   ornamentPalette: string;
   starType: 'classic' | 'future';
   giftsVisible: boolean;
+  angelVisible: boolean;
+  appleVisible: boolean;
+  miniTreesVisible: boolean;
+  snowGlobeVisible: boolean;
+  angelScale: number;
+  appleScale: number;
+  miniTreesScale: number;
+  snowGlobeScale: number;
   theme: string;
 }
 

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useExperienceStore } from '../../store/experienceStore';
+import type { TreeSettings } from '../../types';
 
 function DecorativeGroup({ position, children }: { position: [number, number, number]; children: ReactNode }) {
   const showPhotoBauble = useExperienceStore((state) => state.showPhotoBauble);
@@ -126,13 +127,13 @@ function SnowGlobe() {
   );
 }
 
-export default function SpecialDecorations() {
+export default function SpecialDecorations({ settings }: { settings: TreeSettings }) {
   return (
     <group>
-      <DecorativeGroup position={[-1.65, 2.8, 0.9]}><Angel /></DecorativeGroup>
-      <DecorativeGroup position={[1.75, 1.65, 0.85]}><GoldenApple /></DecorativeGroup>
-      <DecorativeGroup position={[1.25, 4.1, 0.45]}><group scale={0.75}><MiniTrees /></group></DecorativeGroup>
-      <DecorativeGroup position={[-1.25, 1.25, 1.35]}><SnowGlobe /></DecorativeGroup>
+      {settings.angelVisible !== false && <DecorativeGroup position={[-1.65, 2.8, 0.9]}><group scale={settings.angelScale ?? 1}><Angel /></group></DecorativeGroup>}
+      {settings.appleVisible !== false && <DecorativeGroup position={[1.75, 1.65, 0.85]}><group scale={settings.appleScale ?? 1}><GoldenApple /></group></DecorativeGroup>}
+      {settings.miniTreesVisible !== false && <DecorativeGroup position={[1.25, 4.1, 0.45]}><group scale={settings.miniTreesScale ?? 0.75}><MiniTrees /></group></DecorativeGroup>}
+      {settings.snowGlobeVisible !== false && <DecorativeGroup position={[-1.25, 1.25, 1.35]}><group scale={settings.snowGlobeScale ?? 1}><SnowGlobe /></group></DecorativeGroup>}
     </group>
   );
 }
