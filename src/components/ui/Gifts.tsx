@@ -1,9 +1,11 @@
+import { useMemo } from 'react';
 import { useExperienceStore } from '../../store/experienceStore';
 import Modal from './Modal';
 
 export default function Gifts() {
   const panelOpen = useExperienceStore((state) => state.activePanel === 'gifts');
-  const gifts = useExperienceStore((state) => state.gifts.filter((gift) => gift.isActive).sort((a, b) => a.displayOrder - b.displayOrder));
+  const allGifts = useExperienceStore((state) => state.gifts);
+  const gifts = useMemo(() => allGifts.filter((gift) => gift.isActive).sort((a, b) => a.displayOrder - b.displayOrder), [allGifts]);
   const activeGift = useExperienceStore((state) => state.gifts.find((gift) => gift.id === state.activeGiftId && gift.isActive));
   const openGift = useExperienceStore((state) => state.openGift);
   const closeGift = useExperienceStore((state) => state.closeGift);

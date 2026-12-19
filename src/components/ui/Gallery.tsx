@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useExperienceStore } from '../../store/experienceStore';
@@ -6,7 +6,8 @@ import Modal from './Modal';
 
 export default function Gallery() {
   const open = useExperienceStore((state) => state.activePanel === 'gallery');
-  const photos = useExperienceStore((state) => state.photos.filter((photo) => photo.isPublished).sort((a, b) => a.displayOrder - b.displayOrder));
+  const allPhotos = useExperienceStore((state) => state.photos);
+  const photos = useMemo(() => allPhotos.filter((photo) => photo.isPublished).sort((a, b) => a.displayOrder - b.displayOrder), [allPhotos]);
   const selectedId = useExperienceStore((state) => state.selectedPhotoId);
   const selected = photos.find((photo) => photo.id === selectedId);
   const openPhoto = useExperienceStore((state) => state.openPhoto);
