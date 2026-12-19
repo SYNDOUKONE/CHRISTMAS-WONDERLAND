@@ -3,6 +3,8 @@ import { useFrame } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useExperienceStore } from '../../store/experienceStore';
+import { audioElementRef } from '../../lib/audioPlayer';
+import SpecialDecorations from './SpecialDecorations';
 import type { Gift, TreeSettings } from '../../types';
 
 interface OrnamentItem {
@@ -24,10 +26,10 @@ const palettes: Record<string, string[]> = {
   futuriste: ['#65E8FF', '#B388FF', '#FFD700'],
 };
 
-function Ornament({ item, index }: { item: OrnamentItem; index: number }) {
+function Ornament({ item }: { item: OrnamentItem }) {
   const mesh = useRef<THREE.Mesh>(null);
   const [lit, setLit] = useState(false);
-  const showToast = useExperienceStore((state) => state.showToast);
+  const showPhotoBauble = useExperienceStore((state) => state.showPhotoBauble);
   const decorationPulse = useExperienceStore((state) => state.decorationPulse);
 
   useEffect(() => {
@@ -44,7 +46,7 @@ function Ornament({ item, index }: { item: OrnamentItem; index: number }) {
   const select = (event: ThreeEvent<MouseEvent>) => {
     event.stopPropagation();
     setLit(true);
-    showToast(`Décoration ${index + 1} illuminée`);
+    showPhotoBauble();
   };
 
   return (
@@ -82,7 +84,7 @@ function Ornaments({ settings }: { settings: TreeSettings }) {
   return (
     <group>
       {ornaments.map((item, index) => (
-        <Ornament key={`${item.color}-${index}`} item={item} index={index} />
+        <Ornament key={`${item.color}-${index}`} item={item} />
       ))}
     </group>
   );
@@ -106,10 +108,16 @@ function Garland({ settings }: { settings: TreeSettings }) {
   );
 
   useFrame(({ clock }) => {
+    const audio = audioElementRef.current;
+    const playing = Boolean(audio && !audio.paused && useExperienceStore.getState().isPlaying);
+    const audioTime = audio?.currentTime ?? clock.elapsedTime;
+    const beat = Math.pow((Math.sin(audioTime * Math.PI * 4) + 1) / 2, 3);
     lights.current.forEach((mesh, index) => {
       if (!mesh) return;
       const material = mesh.material as THREE.MeshStandardMaterial;
-      material.emissiveIntensity = settings.lightIntensity * (0.65 + Math.sin(clock.elapsedTime * 2.4 + positions[index].phase) * 0.35);
+      material.emissiveIntensity = playing
+        ? settings.lightIntensity * (0.25 + beat * 1.75)
+        : settings.lightIntensity * (0.55 + Math.sin(clock.elapsedTime * 2.4 + positions[index].phase) * 0.15);
     });
   });
 
@@ -279,6 +287,7 @@ export default function ChristmasTree({ settings }: { settings: TreeSettings }) 
       <Ornaments settings={settings} />
       <Garland settings={settings} />
       <Ribbons />
+      <SpecialDecorations />
       <Star settings={settings} />
       {settings.giftsVisible && gifts.slice(0, 3).map((gift, index) => (
         <GiftBox key={gift.id} gift={gift} position={giftPositions[index]} open={activeGiftId === gift.id} />

@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import Scene from './components/three/Scene';
 import Gallery from './components/ui/Gallery';
-import GestureController from './components/ui/GestureController';
 import Gifts from './components/ui/Gifts';
 import HelpPanel from './components/ui/HelpPanel';
 import MusicPlayer from './components/ui/MusicPlayer';
+import PhotoBauble from './components/ui/PhotoBauble';
 import Toast from './components/ui/Toast';
 import VideoGallery from './components/ui/VideoGallery';
 import Wishes from './components/ui/Wishes';
@@ -87,7 +87,6 @@ function Experience() {
         <button type="button" onClick={() => setActivePanel('music')} className="rounded-full border border-white/20 bg-night/75 px-4 py-2 text-xs text-white backdrop-blur hover:border-gold">Musique</button>
         <button type="button" onClick={() => void toggleFullscreen()} className="rounded-full border border-white/20 bg-night/75 px-4 py-2 text-xs text-white backdrop-blur hover:border-gold">{fullscreen ? 'Quitter le plein écran' : 'Plein écran'}</button>
       </div>}
-      {hasEntered && <div className="fixed bottom-32 right-3 z-30 sm:bottom-5 sm:right-6"><GestureController /></div>}
       <p className="pointer-events-none absolute bottom-20 left-1/2 z-20 hidden -translate-x-1/2 text-center text-xs text-white/45 md:block">Glissez pour tourner · molette pour zoomer · double-clic pour réinitialiser</p>
       <div className="pointer-events-none absolute right-4 top-20 hidden text-[10px] uppercase tracking-widest text-white/35 sm:block">{isSupabaseConfigured ? 'Supabase configuré' : 'Mode démonstration'}</div>
       <Gallery />
@@ -96,6 +95,7 @@ function Experience() {
       <Gifts />
       <Wishes />
       <HelpPanel />
+      <PhotoBauble />
       <Toast />
     </main>
   );
