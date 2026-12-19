@@ -169,3 +169,21 @@ create policy "Visitors can submit gifts" on public.gifts for insert to anon, au
 
 drop policy if exists "Visitors can submit wishes" on public.messages;
 create policy "Visitors can submit wishes" on public.messages for insert to anon, authenticated with check (is_published = false and visitor_id is not null and length(trim(title)) > 0);
+
+do $$
+declare
+  item_name text;
+begin
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    foreach item_name in array array['photos', 'videos', 'audio_tracks', 'gifts', 'messages', 'settings'] loop
+      if not exists (
+        select 1 from pg_publication_tables
+        where pubname = 'supabase_realtime'
+          and schemaname = 'public'
+          and tablename = item_name
+      ) then
+        execute format('alter publication supabase_realtime add table public.%I', item_name);
+      end if;
+    end loop;
+  end if;
+end $$;
