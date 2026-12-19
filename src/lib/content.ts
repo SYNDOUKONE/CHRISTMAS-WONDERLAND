@@ -39,6 +39,7 @@ interface GiftRow {
   video_url?: string;
   is_active: boolean;
   display_order: number;
+  visitor_id?: string;
 }
 
 interface MessageRow {
@@ -51,6 +52,8 @@ interface MessageRow {
   background_url?: string;
   is_published: boolean;
   publication_date?: string;
+  visitor_id?: string;
+  created_at?: string;
 }
 
 const photoFromRow = (row: PhotoRow): Photo => ({
@@ -90,6 +93,7 @@ const giftFromRow = (row: GiftRow): Gift => ({
   videoUrl: row.video_url,
   isActive: row.is_active,
   displayOrder: row.display_order,
+  visitorId: row.visitor_id,
 });
 
 const messageFromRow = (row: MessageRow): YearMessage => ({
@@ -102,6 +106,8 @@ const messageFromRow = (row: MessageRow): YearMessage => ({
   backgroundUrl: row.background_url,
   isPublished: row.is_published,
   publicationDate: row.publication_date,
+  visitorId: row.visitor_id,
+  createdAt: row.created_at,
 });
 
 export const fetchContent = async (includeUnpublished = false) => {
@@ -111,7 +117,7 @@ export const fetchContent = async (includeUnpublished = false) => {
   const videoQuery = supabase.from('videos').select('*').order('display_order');
   const audioQuery = supabase.from('audio_tracks').select('*').order('display_order');
   const giftQuery = supabase.from('gifts').select('*').order('display_order');
-  const messageQuery = supabase.from('messages').select('*').order('created_at', { ascending: false }).limit(1);
+  const messageQuery = supabase.from('messages').select('*').order('created_at', { ascending: false });
   if (published !== undefined) {
     photoQuery.eq('is_published', published);
     videoQuery.eq('is_published', published);
@@ -134,13 +140,16 @@ export const fetchContent = async (includeUnpublished = false) => {
     const value = typeof setting.data.setting_value === 'string' ? JSON.parse(setting.data.setting_value) : setting.data.setting_value;
     settings = { ...defaultTreeSettings, ...value };
   }
-  const message = messages.data?.[0] as MessageRow | undefined;
+  const messageRows = (messages.data ?? []) as MessageRow[];
+  const eventMessage = messageRows.find((row) => !row.visitor_id);
+  const wishes = messageRows.filter((row) => row.visitor_id || row.id !== eventMessage?.id).map(messageFromRow);
   return {
     photos: (photos.data as PhotoRow[]).map(photoFromRow),
     videos: (videos.data as VideoRow[]).map(videoFromRow),
     audioTracks: (audio.data as AudioRow[]).map(audioFromRow),
     gifts: (gifts.data as GiftRow[]).map(giftFromRow),
-    message: message ? messageFromRow(message) : { ...defaultMessage, content: '', signature: '', isDemo: false },
+    wishes,
+    message: eventMessage ? messageFromRow(eventMessage) : { ...defaultMessage, content: '', signature: '', isDemo: false },
     settings,
   };
 };

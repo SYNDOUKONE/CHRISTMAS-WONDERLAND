@@ -151,3 +151,15 @@ drop policy if exists "Public read audio" on storage.objects;
 create policy "Public read audio" on storage.objects for select to anon, authenticated using (bucket_id = 'christmas-audio');
 drop policy if exists "Public read thumbnails" on storage.objects;
 create policy "Public read thumbnails" on storage.objects for select to anon, authenticated using (bucket_id = 'christmas-thumbnails');
+
+alter table public.gifts add column if not exists visitor_id text;
+alter table public.messages add column if not exists visitor_id text;
+
+create unique index if not exists gifts_one_per_visitor on public.gifts (visitor_id) where visitor_id is not null;
+create unique index if not exists messages_one_wish_per_visitor on public.messages (visitor_id) where visitor_id is not null;
+
+drop policy if exists "Visitors can submit gifts" on public.gifts;
+create policy "Visitors can submit gifts" on public.gifts for insert to anon, authenticated with check (is_active = false and visitor_id is not null and length(trim(title)) > 0);
+
+drop policy if exists "Visitors can submit wishes" on public.messages;
+create policy "Visitors can submit wishes" on public.messages for insert to anon, authenticated with check (is_published = false and visitor_id is not null and length(trim(title)) > 0);

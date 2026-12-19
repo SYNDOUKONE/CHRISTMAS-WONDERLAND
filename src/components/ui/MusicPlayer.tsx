@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useExperienceStore } from '../../store/experienceStore';
+import { audioElementRef } from '../../lib/audioPlayer';
 import Modal from './Modal';
 
 export default function MusicPlayer() {
@@ -11,6 +12,8 @@ export default function MusicPlayer() {
   const isPlaying = useExperienceStore((state) => state.isPlaying);
   const volume = useExperienceStore((state) => state.volume);
   const togglePlay = useExperienceStore((state) => state.togglePlay);
+  const setIsPlaying = useExperienceStore((state) => state.setIsPlaying);
+  const showToast = useExperienceStore((state) => state.showToast);
   const nextTrack = useExperienceStore((state) => state.nextTrack);
   const selectTrack = useExperienceStore((state) => state.selectTrack);
   const setVolume = useExperienceStore((state) => state.setVolume);
@@ -23,6 +26,14 @@ export default function MusicPlayer() {
   const frame = useRef<number>(0);
   const previousVolume = useRef(volume || 0.45);
   const [loop, setLoop] = useState(false);
+
+  useEffect(() => {
+    const element = audio.current;
+    audioElementRef.current = element;
+    return () => {
+      if (audioElementRef.current === element) audioElementRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (!audio.current) return;
@@ -82,7 +93,17 @@ export default function MusicPlayer() {
 
   return (
     <>
-      <audio ref={audio} src={currentTrack?.audioUrl} loop={loop || tracks.length === 1} preload="metadata" onEnded={nextTrack} />
+      <audio
+        ref={audio}
+        src={currentTrack?.audioUrl}
+        loop={loop || tracks.length === 1}
+        preload="metadata"
+        onEnded={nextTrack}
+        onError={() => {
+          setIsPlaying(false);
+          showToast('Lecture impossible : vérifiez que la piste est publiée et accessible.');
+        }}
+      />
       <Modal open={open} title="Musique et ambiance" onClose={() => setActivePanel(null)}>
       <div className="rounded-2xl bg-night/60 p-5">
         <p className="text-xs uppercase tracking-[0.25em] text-champagne">Lecture en cours</p>

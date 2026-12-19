@@ -40,6 +40,7 @@ export interface Gift {
   videoUrl?: string;
   isActive: boolean;
   displayOrder: number;
+  visitorId?: string;
   isDemo?: boolean;
 }
 
@@ -53,6 +54,8 @@ export interface YearMessage {
   backgroundUrl?: string;
   isPublished?: boolean;
   publicationDate?: string;
+  visitorId?: string;
+  createdAt?: string;
   isDemo?: boolean;
 }
 

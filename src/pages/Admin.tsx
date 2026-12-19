@@ -4,12 +4,13 @@ import type { Session } from '@supabase/supabase-js';
 import MediaManager from '../components/admin/MediaManager';
 import { GiftsPanel, MessagePanel } from '../components/admin/ContentPanels';
 import TreeSettingsPanel from '../components/admin/TreeSettingsPanel';
+import VisitorWishesPanel from '../components/admin/VisitorWishesPanel';
 import { fetchContent } from '../lib/content';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { useExperienceStore } from '../store/experienceStore';
 import type { TreeSettings, YearMessage } from '../types';
 
-type Tab = 'dashboard' | 'photos' | 'videos' | 'audio' | 'tree' | 'messages' | 'gifts';
+type Tab = 'dashboard' | 'photos' | 'videos' | 'audio' | 'tree' | 'messages' | 'wishes' | 'gifts';
 
 const tabs: Array<{ id: Tab; label: string }> = [
   { id: 'dashboard', label: 'Tableau de bord' },
@@ -18,6 +19,7 @@ const tabs: Array<{ id: Tab; label: string }> = [
   { id: 'audio', label: 'Musiques' },
   { id: 'tree', label: 'Sapin et thèmes' },
   { id: 'messages', label: 'Messages' },
+  { id: 'wishes', label: 'Vœux visiteurs' },
   { id: 'gifts', label: 'Cadeaux' },
 ];
 
@@ -35,6 +37,7 @@ export default function Admin() {
   const videos = useExperienceStore((state) => state.videos);
   const audioTracks = useExperienceStore((state) => state.audioTracks);
   const gifts = useExperienceStore((state) => state.gifts);
+  const wishes = useExperienceStore((state) => state.wishes);
 
   const touch = useCallback(() => {
     const value = new Date().toISOString();
@@ -147,6 +150,7 @@ export default function Admin() {
     ['Fichiers audio', audioTracks.length],
     ['Cadeaux actifs', gifts.filter((gift) => gift.isActive).length],
     ['Messages', message.content ? 1 : 0],
+    ['Vœux visiteurs', wishes.length],
   ] as const;
 
   return (
@@ -173,8 +177,8 @@ export default function Admin() {
           <section>
             <h2 className="font-display text-3xl text-champagne">Tableau de bord</h2>
             <p className="mt-2 text-sm text-white/50">Dernière modification : {lastModified ? new Date(lastModified).toLocaleString('fr-FR') : 'aucune'}</p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {counts.map(([label, count]) => <button key={label} type="button" onClick={() => setTab(label === 'Photos publiées' ? 'photos' : label === 'Vidéos publiées' ? 'videos' : label === 'Fichiers audio' ? 'audio' : label === 'Cadeaux actifs' ? 'gifts' : 'messages')} className="rounded-3xl border border-white/10 bg-white/5 p-5 text-left hover:border-gold"><span className="text-4xl text-gold">{count}</span><span className="mt-2 block text-sm text-white/60">{label}</span></button>)}
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {counts.map(([label, count]) => <button key={label} type="button" onClick={() => setTab(label === 'Photos publiées' ? 'photos' : label === 'Vidéos publiées' ? 'videos' : label === 'Fichiers audio' ? 'audio' : label === 'Cadeaux actifs' ? 'gifts' : label === 'Vœux visiteurs' ? 'wishes' : 'messages')} className="rounded-3xl border border-white/10 bg-white/5 p-5 text-left hover:border-gold"><span className="text-4xl text-gold">{count}</span><span className="mt-2 block text-sm text-white/60">{label}</span></button>)}
             </div>
           </section>
         )}
@@ -182,7 +186,8 @@ export default function Admin() {
         {tab === 'videos' && <MediaManager kind="videos" session={session} refresh={refresh} notify={setNotice} touch={touch} />}
         {tab === 'audio' && <MediaManager kind="audio" session={session} refresh={refresh} notify={setNotice} touch={touch} />}
         {tab === 'tree' && <TreeSettingsPanel settings={settings} onPreview={previewSettings} onPublish={publishSettings} />}
-        {tab === 'messages' && <MessagePanel message={message} onPublish={publishMessage} />}
+        {tab === 'messages' && <MessagePanel message={message} onPublish={publishMessage} session={session} />}
+        {tab === 'wishes' && <VisitorWishesPanel session={session} refresh={refresh} notify={setNotice} touch={touch} />}
         {tab === 'gifts' && <GiftsPanel session={session} refresh={refresh} notify={setNotice} touch={touch} />}
       </div>
     </main>

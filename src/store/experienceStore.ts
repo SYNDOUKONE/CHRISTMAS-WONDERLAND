@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { defaultMessage, defaultTreeSettings, demoAudioTracks, demoGifts, demoPhotos } from '../data/demo';
+import { getVisitorId } from '../lib/visitorId';
 import type { AudioTrack, Gift, Panel, Photo, ToastMessage, TreeSettings, VideoEntry, YearMessage } from '../types';
 
 interface ExperienceState {
@@ -22,6 +23,7 @@ interface ExperienceState {
   videos: VideoEntry[];
   audioTracks: AudioTrack[];
   gifts: Gift[];
+  wishes: YearMessage[];
   message: YearMessage;
   settings: TreeSettings;
   previewSettings: TreeSettings | null;
@@ -37,6 +39,7 @@ interface ExperienceState {
   setInteractionPaused: (paused: boolean) => void;
   setMusicConsent: (consent: 'yes' | 'no') => void;
   togglePlay: () => void;
+  setIsPlaying: (isPlaying: boolean) => void;
   selectTrack: (id: string) => void;
   nextTrack: () => void;
   setVolume: (volume: number) => void;
@@ -56,9 +59,15 @@ interface ExperienceState {
   deleteAudioTrack: (id: string) => void;
   addGift: (gift: Gift) => void;
   updateGift: (id: string, changes: Partial<Gift>) => void;
+  deleteGift: (id: string) => void;
+  addWish: (wish: YearMessage) => void;
+  updateWish: (id: string, changes: Partial<YearMessage>) => void;
+  deleteWish: (id: string) => void;
+  submitGift: (input: { title: string; message: string; imageUrl?: string; videoUrl?: string }) => string | null;
+  submitWish: (input: { title: string; content: string; signature?: string }) => string | null;
   updateMessage: (changes: Partial<YearMessage>) => void;
   updateSettings: (changes: Partial<TreeSettings>) => void;
-  replaceContent: (content: { photos?: Photo[]; videos?: VideoEntry[]; audioTracks?: AudioTrack[]; gifts?: Gift[]; message?: YearMessage; settings?: TreeSettings }) => void;
+  replaceContent: (content: { photos?: Photo[]; videos?: VideoEntry[]; audioTracks?: AudioTrack[]; gifts?: Gift[]; wishes?: YearMessage[]; message?: YearMessage; settings?: TreeSettings }) => void;
   setPreviewSettings: (settings: TreeSettings | null) => void;
 }
 
@@ -88,6 +97,7 @@ export const useExperienceStore = create<ExperienceState>()(
       videos: [],
       audioTracks: demoAudioTracks,
       gifts: demoGifts,
+      wishes: [],
       message: defaultMessage,
       settings: defaultTreeSettings,
       previewSettings: null,
@@ -125,6 +135,7 @@ export const useExperienceStore = create<ExperienceState>()(
         const current = tracks.some((track) => track.id === get().currentTrackId) ? get().currentTrackId : tracks[0].id;
         set({ currentTrackId: current, isPlaying: !get().isPlaying });
       },
+      setIsPlaying: (isPlaying) => set({ isPlaying }),
       selectTrack: (id) => set({ currentTrackId: id, isPlaying: true }),
       nextTrack: () => {
         const tracks = publishedTracks(get().audioTracks);
@@ -149,6 +160,46 @@ export const useExperienceStore = create<ExperienceState>()(
       deleteAudioTrack: (id) => set((state) => ({ audioTracks: state.audioTracks.filter((track) => track.id !== id), currentTrackId: state.currentTrackId === id ? null : state.currentTrackId })),
       addGift: (gift) => set((state) => ({ gifts: [...state.gifts, { ...gift, id: gift.id || makeId('gift') }] })),
       updateGift: (id, changes) => set((state) => ({ gifts: state.gifts.map((gift) => gift.id === id ? { ...gift, ...changes } : gift) })),
+      deleteGift: (id) => set((state) => ({ gifts: state.gifts.filter((gift) => gift.id !== id) })),
+      addWish: (wish) => set((state) => ({ wishes: [...state.wishes, { ...wish, id: wish.id || makeId('wish') }] })),
+      updateWish: (id, changes) => set((state) => ({ wishes: state.wishes.map((wish) => wish.id === id ? { ...wish, ...changes } : wish) })),
+      deleteWish: (id) => set((state) => ({ wishes: state.wishes.filter((wish) => wish.id !== id) })),
+      submitGift: (input) => {
+        if (!input.title.trim()) return 'Le titre est obligatoire.';
+        const visitorId = getVisitorId();
+        if (get().gifts.some((gift) => gift.visitorId === visitorId)) return 'Vous avez déjà ajouté un cadeau.';
+        const gift: Gift = {
+          id: makeId('gift'),
+          title: input.title.trim(),
+          message: input.message.trim(),
+          imageUrl: input.imageUrl,
+          videoUrl: input.videoUrl,
+          isActive: false,
+          displayOrder: get().gifts.length + 1,
+          visitorId,
+          isDemo: false,
+        };
+        set((state) => ({ gifts: [...state.gifts, gift] }));
+        return null;
+      },
+      submitWish: (input) => {
+        if (!input.title.trim()) return 'Le titre est obligatoire.';
+        const visitorId = getVisitorId();
+        if (get().wishes.some((wish) => wish.visitorId === visitorId)) return 'Vous avez déjà laissé un vœu.';
+        const wish: YearMessage = {
+          id: makeId('wish'),
+          title: input.title.trim(),
+          content: input.content.trim(),
+          signature: input.signature?.trim() || 'Anonyme',
+          year: new Date().getFullYear().toString(),
+          visitorId,
+          createdAt: new Date().toISOString(),
+          isPublished: false,
+          isDemo: false,
+        };
+        set((state) => ({ wishes: [...state.wishes, wish] }));
+        return null;
+      },
       updateMessage: (changes) => set((state) => ({ message: { ...state.message, ...changes, isDemo: false } })),
       updateSettings: (changes) => set((state) => ({ settings: { ...state.settings, ...changes } })),
       replaceContent: (content) => set(content),
@@ -161,6 +212,7 @@ export const useExperienceStore = create<ExperienceState>()(
         videos: state.videos,
         audioTracks: state.audioTracks,
         gifts: state.gifts,
+        wishes: state.wishes,
         message: state.message,
         settings: state.settings,
         musicConsent: state.musicConsent,
